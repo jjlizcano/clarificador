@@ -8,8 +8,8 @@ Herramienta **opcional** y **solo para Windows**. El clarificador idea, cuestion
 PENDIENTES <-> clarificador -> PLAN-AGENTES -> /orchestration de Orca -> ejecutores
 ```
 
-1. Pruebas el producto y le cuentas lo que detectas. El clarificador lo convierte en requerimientos y los anota en `docs/PENDIENTES.md`.
-2. Cuando decides qué hacer, redacta `docs/PLAN-AGENTES.md`: tareas por olas, dependencias, puertas y un prompt autocontenido por tarea.
+1. Pruebas el producto y le cuentas lo que detectas. El clarificador lo convierte en requerimientos y los anota en `PENDIENTES.md`, en la raíz del repo.
+2. Cuando decides qué hacer, redacta `PLAN-AGENTES.md`, también en la raíz: tareas por olas, dependencias, puertas y un prompt autocontenido por tarea.
 3. Pasas ese plan a `/orchestration` de Orca, que lanza a los ejecutores.
 4. Una persona revisa y fusiona cada PR. El clarificador nunca fusiona ni implementa.
 
@@ -84,12 +84,12 @@ No hay nada que recuperar: el agente no se edita, se reinstala desde la plantill
 | Leer y buscar en archivos que tu usuario de Windows pueda leer, y consultar la web (WebSearch y WebFetch) | Usar la terminal (`git`, tests, `gh`) |
 | Buscar y leer en la web | Lanzar otros agentes |
 | Hacerte preguntas | Escribir cualquier archivo que no sea uno de los dos de abajo |
-| Escribir **solo** `docs/PENDIENTES.md` y `docs/PLAN-AGENTES.md` de un repo bajo tu raíz (el segundo pide tu confirmación en cada escritura) | |
+| Escribir **solo** `PENDIENTES.md` y `PLAN-AGENTES.md` en la raíz de un repo bajo tu raíz (el segundo pide tu confirmación en cada escritura) | |
 
 Un hook de escritura es el candado: bloquea cualquier `Edit`/`Write` que no cumpla **todas** estas condiciones.
 
 - El archivo se llama exactamente `PENDIENTES.md` o `PLAN-AGENTES.md` (distingue mayúsculas).
-- Está en la carpeta `docs/` de un repo cuya raíz está bajo la carpeta indicada con `-Raiz`.
+- Está directamente en la raíz de un repo (no en `docs/` ni en otra subcarpeta), y esa raíz está bajo la carpeta indicada con `-Raiz`.
 - Esa raíz contiene un directorio `.git`.
 - Git ignora ese archivo (por eso el instalador toca el gitignore global).
 - Ninguna carpeta entre la raíz y el archivo es un enlace (junction o enlace simbólico); si lo fuera, la escritura podría salir del repo.
@@ -100,8 +100,8 @@ Si necesitas el historial del repo, el agente te pedirá que lo ejecutes tú: `!
 
 | Archivo | Para qué | Quién lo mantiene |
 |---|---|---|
-| `docs/PENDIENTES.md` | Lo que detectas probando el producto: problema, qué quieres, criterios verificables, prioridad y estado | Tú y el clarificador |
-| `docs/PLAN-AGENTES.md` | Instrucción para `/orchestration` de Orca: tareas, olas, puertas y un prompt por tarea | El clarificador; se reemplaza al terminar el plan |
+| `PENDIENTES.md` | Lo que detectas probando el producto: problema, qué quieres, criterios verificables, prioridad y estado | Tú y el clarificador |
+| `PLAN-AGENTES.md` | Instrucción para `/orchestration` de Orca: tareas, olas, puertas y un prompt por tarea | El clarificador; se reemplaza al terminar el plan |
 
 - **Caducan:** reflejan el estado del repo en una fecha y un commit concretos (van en la cabecera). Antes de apoyarte en ellos, compara con el estado actual. La fuente de verdad es `AGENTS.md` y `docs/REQUERIMIENTOS.md`.
 - **No se versionan:** el gitignore global los oculta en todos tus repos. Si cambias de PC, no viajan con el repo.
@@ -125,10 +125,10 @@ Si necesitas el historial del repo, el agente te pedirá que lo ejecutes tú: `!
 | `no se encuentra 'git'` o `'claude'` en el PATH | Instálalo o abre una terminal nueva y comprueba `git --version` y `claude --version` |
 | `no se pudo interpretar la versión` | El instalador aborta sin cambiar nada. Comprueba que `claude --version` funciona y da 2.1.295 o más |
 | `no se puede leer` o `no se puede escribir` | Un archivo del instalador está bloqueado o sin permiso; ciérralo y repite. No se ha cambiado nada |
-| `Bloqueado: ... es un enlace` | Un repo, `docs` o una carpeta entre la raíz y el archivo es un junction o enlace simbólico; usa la ruta real como raíz |
+| `Bloqueado: ... es un enlace` | Un repo, el propio archivo o una carpeta entre la raíz y el archivo es un junction o enlace simbólico; usa la ruta real como raíz |
 | `claude --agent clarificador` no encuentra el agente | Que `clarificador.md` esté en la carpeta `agents` de `~\.claude` (o de `CLAUDE_CONFIG_DIR`) y empiece por `---` con `name: clarificador` |
 | `clar` no se reconoce | Abre una terminal nueva. Comprueba que el perfil contiene `function clar`. El perfil de Windows PowerShell 5.1 y el de PowerShell 7 son archivos distintos: instala desde la consola que usas, o ejecuta `claude --agent clarificador` |
 | `clar` sigue sin existir y la política de ejecución es `Restricted` o `AllSigned` | El perfil no carga con esa política; el instalador no la cambia |
-| Un `Write` falla con `Bloqueado: ...` | Lee el motivo: nombre distinto, fuera de `docs/`, repo fuera de tu raíz, sin directorio `.git` (por ejemplo, un worktree) o archivo no ignorado por Git |
-| `Git no ignora 'docs/...'` | Comprueba que las dos líneas están en el gitignore global y que `git check-ignore -v docs/PENDIENTES.md` lo confirma dentro del repo |
+| Un `Write` falla con `Bloqueado: ...` | Lee el motivo: nombre distinto, fuera de la raíz del repo (por ejemplo en `docs/`), repo fuera de tu raíz, sin directorio `.git` (por ejemplo, un worktree) o archivo no ignorado por Git |
+| `Git no ignora ...` | Comprueba que las dos líneas están en el gitignore global y que `git check-ignore -v PENDIENTES.md` lo confirma dentro del repo |
 | Dice que no puede escribir y te da el texto | Es lo esperado cuando el hook bloquea: pega el texto tú |

@@ -27,15 +27,13 @@ try {
     if (@('PENDIENTES.md', 'PLAN-AGENTES.md') -cnotcontains $nombre) {
         Bloquear "el archivo debe llamarse PENDIENTES.md o PLAN-AGENTES.md, no '$nombre'."
     }
-    if ([IO.Path]::GetFileName($carpeta) -ne 'docs') {
-        Bloquear "el archivo debe estar en la carpeta docs del repo, no en '$carpeta'."
-    }
-    $repo = [IO.Path]::GetDirectoryName($carpeta)
+    # Los dos archivos viven en la raiz del repo, no en una subcarpeta.
+    $repo = $carpeta
     if (-not $repo.StartsWith($raiz, [StringComparison]::OrdinalIgnoreCase)) {
         Bloquear "el repo '$repo' no esta bajo $raiz"
     }
     if (-not (Test-Path -LiteralPath "$repo\.git" -PathType Container)) {
-        Bloquear "'$repo' no contiene un directorio .git (no es la raiz de un checkout principal)."
+        Bloquear "'$repo' no contiene un directorio .git (el archivo va en la raiz de un checkout principal)."
     }
 
     # Un junction o enlace simbolico podria sacar la escritura del repo: se rechaza cualquier
@@ -51,10 +49,10 @@ try {
         }
     }
 
-    # Se consulta desde la raiz: docs puede no existir todavia.
-    & git -C $repo check-ignore -q -- "docs/$nombre" 2>$null
+    # Se consulta desde la raiz del repo; el archivo puede no existir todavia.
+    & git -C $repo check-ignore -q -- "$nombre" 2>$null
     if ($LASTEXITCODE -ne 0) {
-        Bloquear "Git no ignora 'docs/$nombre' en '$repo' (git check-ignore salio con $LASTEXITCODE)."
+        Bloquear "Git no ignora '$nombre' en '$repo' (git check-ignore salio con $LASTEXITCODE)."
     }
 
     $decision = 'allow'

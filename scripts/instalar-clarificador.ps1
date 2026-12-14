@@ -248,3 +248,4 @@ Write-Host "  gitignore global: $excluye ($($lineasIgnore -join ', '))"
 Write-Host "  Atajo 'clar':     $atajo"
 Write-Host ''
 Write-Host "Uso: abre una terminal nueva, entra en un repo bajo la raíz y escribe 'clar'."
+exit 0
