@@ -112,9 +112,15 @@ Van en la raíz de cada repo; el [README](../README.md#usar) explica cómo crear
 - **Solo Windows.** El hook es un script de PowerShell y el instalador asume rutas con letra de unidad.
 - **No escribe desde worktrees.** El hook exige un directorio `.git` en la raíz del repo; en un worktree de Orca `.git` es un archivo. Abre el clarificador en el clon principal del repo.
 - **El gitignore global oculta cualquier `PENDIENTES.md` o `PLAN-AGENTES.md`** en todos tus repos, también los que sí quisieras versionar.
-- **Puede leer cualquier archivo que tu usuario de Windows pueda leer**, no solo los del repo (por ejemplo, claves en tu carpeta de usuario), y tiene acceso a la web (WebSearch y WebFetch).
+- **Puede leer cualquier archivo que tu usuario de Windows pueda leer**, no solo los del repo (por ejemplo, claves en tu carpeta de usuario), y puede usar la web (WebSearch y WebFetch).
+- **Que pregunte antes depende del [modo de permisos](https://code.claude.com/docs/en/permission-modes)**, que sale de tu configuración o de `--permission-mode`; `clar` no fija ninguno.
+  - Manual: lee sin preguntar dentro de los directorios de trabajo (la carpeta donde lo abres y los que hayas añadido); para leer fuera pide permiso. Pide permiso para WebSearch, y para WebFetch salvo en un conjunto de dominios de documentación preaprobados.
+  - Auto: lee fuera de los directorios de trabajo sin preguntar (salvo rutas de red). Las peticiones de red las revisa un clasificador en segundo plano, en lugar de preguntarte.
+  - `bypassPermissions`: lee fuera y usa la web sin preguntar.
+- **Las reglas `allow` que ya tengas dejan pasar sin preguntar lo que cubren**, salvo que coincida una regla `ask` o `deny`, que tienen prioridad. Al entrar en modo auto se descartan las `allow` amplias que permiten ejecutar código arbitrario.
+- El prompt del agente incluye reglas de criterio sobre qué lee y qué envía. **No son un candado:** un texto malicioso puede saltárselas.
 - **Un texto malicioso en una página o en un archivo podría intentar que el agente envíe datos privados a internet.** No abras el clarificador sobre contenido no confiable ni en carpetas con secretos.
-- Las reglas `deny` del `settings.json` del proyecto sí aplican a esta sesión (por ejemplo, un `deny` sobre `.env` bloquea su lectura). Mantenlas al día: son la barrera frente a los secretos del repo. No cubren la lectura fuera del repo ni el acceso a la web.
+- Las reglas `deny` del `settings.json` del proyecto sí aplican a esta sesión, en cualquier modo (por ejemplo, un `deny` sobre `.env` bloquea su lectura). Mantenlas al día: son la barrera frente a los secretos del repo. Solo cubren lo que nombran: sin reglas para rutas de fuera del repo o para la web, eso queda sin cubrir. Sobre las búsquedas (`Grep` y `Glob`) se aplican en la medida de lo posible, no con garantía.
 - Los cambios en el agente se aplican al abrir una sesión nueva.
 
 ## Si algo falla
