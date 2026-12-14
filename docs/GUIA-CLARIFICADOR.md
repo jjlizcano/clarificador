@@ -1,6 +1,6 @@
 # Guía del agente clarificador
 
-Herramienta **opcional** y **solo para Windows**. El clarificador idea, cuestiona, diseña y redacta prompts; otros agentes implementan. Las reglas de cada proyecto siguen en su `AGENTS.md`.
+**Solo para Windows.** El clarificador idea, cuestiona, diseña y redacta prompts; otros agentes implementan.
 
 ## Qué es y cómo encaja
 
@@ -10,10 +10,10 @@ PENDIENTES <-> clarificador -> PLAN-AGENTES -> /orchestration de Orca -> ejecuto
 
 1. Pruebas el producto y le cuentas lo que detectas. El clarificador lo convierte en requerimientos y los anota en `PENDIENTES.md`, en la raíz del repo.
 2. Cuando decides qué hacer, redacta `PLAN-AGENTES.md`, también en la raíz: tareas por olas, dependencias, puertas y un prompt autocontenido por tarea.
-3. Pasas ese plan a `/orchestration` de Orca, que lanza a los ejecutores.
+3. Pasas ese plan a la orquestación de Orca (una aplicación que ejecuta varios agentes en paralelo, cada uno en su worktree), que lanza a los ejecutores. Sin Orca, puedes pasar cada prompt al agente que uses.
 4. Una persona revisa y fusiona cada PR. El clarificador nunca fusiona ni implementa.
 
-El agente no trae reglas de ningún proyecto. Las reglas de ingeniería (stack, Git, CI, requerimientos, autoría) las toma del `AGENTS.md` y de `docs/REQUERIMIENTOS.md` del repo en el que trabajes.
+El agente no trae reglas de ningún proyecto. Las reglas de ingeniería (stack, Git, CI, requerimientos, autoría) las toma del repo en el que trabajes: de su `AGENTS.md` y de `docs/REQUERIMIENTOS.md`.
 
 ## Requisitos
 
@@ -69,7 +69,7 @@ git pull --ff-only
 .\scripts\instalar-clarificador.ps1 -Raiz <carpeta de tus repos> -Force
 ```
 
-No hay nada que recuperar: el agente no se edita, se reinstala desde la plantilla. Las copias `.bak-*` quedan junto a los archivos por si las necesitas.
+La reinstalación parte de la plantilla y reemplaza el agente y el hook. Si los habías editado a mano, tu versión queda en las copias `.bak-*`, junto a ellos.
 
 ## Desinstalar (a mano)
 
@@ -82,9 +82,8 @@ No hay nada que recuperar: el agente no se edita, se reinstala desde la plantill
 | Puede | No puede |
 |---|---|
 | Leer y buscar en archivos que tu usuario de Windows pueda leer, y consultar la web (WebSearch y WebFetch) | Usar la terminal (`git`, tests, `gh`) |
-| Buscar y leer en la web | Lanzar otros agentes |
-| Hacerte preguntas | Escribir cualquier archivo que no sea uno de los dos de abajo |
-| Escribir **solo** `PENDIENTES.md` y `PLAN-AGENTES.md` en la raíz de un repo bajo tu raíz (el segundo pide tu confirmación en cada escritura) | |
+| Hacerte preguntas | Lanzar otros agentes |
+| Escribir **solo** `PENDIENTES.md` y `PLAN-AGENTES.md` en la raíz de un repo bajo tu raíz (el segundo pide tu confirmación en cada escritura) | Escribir cualquier otro archivo |
 
 Un hook de escritura es el candado: bloquea cualquier `Edit`/`Write` que no cumpla **todas** estas condiciones.
 
@@ -97,6 +96,8 @@ Un hook de escritura es el candado: bloquea cualquier `Edit`/`Write` que no cump
 Si necesitas el historial del repo, el agente te pedirá que lo ejecutes tú: `! git log --oneline -10` deja la salida en la conversación.
 
 ## Los dos archivos
+
+Van en la raíz de cada repo; el [README](../README.md#usar) explica cómo crearlos.
 
 | Archivo | Para qué | Quién lo mantiene |
 |---|---|---|
@@ -113,7 +114,7 @@ Si necesitas el historial del repo, el agente te pedirá que lo ejecutes tú: `!
 - **El gitignore global oculta cualquier `PENDIENTES.md` o `PLAN-AGENTES.md`** en todos tus repos, también los que sí quisieras versionar.
 - **Puede leer cualquier archivo que tu usuario de Windows pueda leer**, no solo los del repo (por ejemplo, claves en tu carpeta de usuario), y tiene acceso a la web (WebSearch y WebFetch).
 - **Un texto malicioso en una página o en un archivo podría intentar que el agente envíe datos privados a internet.** No abras el clarificador sobre contenido no confiable ni en carpetas con secretos.
-- Las reglas `deny` del `settings.json` del proyecto sí aplican a esta sesión (comprobado: un `deny` sobre `.env` bloqueó su lectura). Mantenlas al día: son la barrera frente a los secretos del repo. No cubren la lectura fuera del repo ni el acceso a la web.
+- Las reglas `deny` del `settings.json` del proyecto sí aplican a esta sesión (por ejemplo, un `deny` sobre `.env` bloquea su lectura). Mantenlas al día: son la barrera frente a los secretos del repo. No cubren la lectura fuera del repo ni el acceso a la web.
 - Los cambios en el agente se aplican al abrir una sesión nueva.
 
 ## Si algo falla
