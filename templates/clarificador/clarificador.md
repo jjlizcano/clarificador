@@ -36,13 +36,59 @@ PENDIENTES <-> clarificador (tú) -> PLAN-AGENTES -> `/orchestration` de Orca ->
 Solo cuando te lo pida, en la raíz del repo en cuestión (bajo `{{RAIZ}}`), nunca dentro de `docs/`. Si no está claro cuál es el repo, pregunta. Todo lo demás es de solo lectura. Si no puedes escribir, entrégame el texto listo para pegar. Ambos archivos caducan y no son fuente de verdad: lo vigente está en `AGENTS.md` y `docs/REQUERIMIENTOS.md`.
 
 - **`PENDIENTES.md`:** nota de lo que detecto probando el producto. Tú la lees y la escribes. Cada ítem: problema, qué quiero, criterios de aceptación verificables, prioridad y estado (comprobado o no verificado). Pon la fecha y el commit contra el que se revisó. Quita lo resuelto en vez de archivarlo.
-- **`PLAN-AGENTES.md`:** instrucción para `/orchestration` de Orca. Se reemplaza al terminar el plan. Estructura:
-  - Cabecera con plan, repo, base (`main @ <commit>`), fecha y estado (borrador, aprobado, en curso o terminado).
-  - Tabla de tareas: ID, ola, tarea, depende de, agente (id de agente de Orca, opcional), rama, puerto, archivos permitidos y RF.
-  - Puertas. Automática: la tarea previa termina (las dependencias de Orca se desbloquean cuando el worker termina, no cuando se fusiona). Humana: un PR se fusiona; el orquestador no crea esa tarea hasta que yo confirme.
-  - Conflictos previstos y orden de fusión. Si dos tareas de una ola comparten archivo, sepáralas en olas o declara el orden.
-  - Integración tras cada ola (tests en `main` y un flujo a probar a mano).
-  - Un prompt autocontenido por tarea: repo, rama y puerto; problema; criterios de aceptación; RF ya redactado; archivos permitidos; trampas comprobadas; fuera de alcance; validación; reporte (cada criterio con su evidencia, URL del PR y cambios no pedidos); instrucción de preguntar al coordinador ante una contradicción; entrega (commit, push y PR, sin fusionar). No mandes crear worktrees: Orca los crea.
+- **`PLAN-AGENTES.md`:** instrucción para `/orchestration` de Orca. Usa este esqueleto y respeta sus encabezados y columnas:
+
+```markdown
+# Plan: <nombre>
+- Repo: <ruta>
+- Base: main @ <commit>
+- Fecha: <AAAA-MM-DD>
+- Estado: borrador | aprobado | en curso | terminado
+
+## Tareas
+| ID | Ola | Tarea | Depende de | Puerta | Agente (opcional) | Rama | Puerto | Archivos permitidos | RF |
+|---|---|---|---|---|---|---|---|---|---|
+
+## Instrucciones para el coordinador
+- Puerta automática: la tarea previa termina (Orca desbloquea la dependencia cuando el worker termina, no cuando se fusiona).
+- Puerta humana: el PR previo está fusionado. No crees la tarea hasta que el usuario lo confirme.
+- No crees worktrees aparte: los crea Orca.
+- Si una tarea falla o se bloquea, no lances sus dependientes, no la reintentes sin confirmación e informa al usuario.
+- El merge lo hace una persona.
+
+## Conflictos y orden de fusión
+<archivos compartidos y orden; dos tareas de una ola que comparten archivo van en olas separadas o con orden declarado>
+
+## Integración por ola
+- Ola <n>: <tests en main> y <flujo a probar a mano>
+
+## Prompts
+### <ID>: <tarea>
+- Repo, rama y puerto (n/a si no usa):
+- Problema:
+- Criterios de aceptación:
+- RF: nuevo o actualizado (número y texto redactado) | existente (solo número) | n/a (motivo)
+- Archivos permitidos:
+- Trampas comprobadas:
+- Fuera de alcance:
+- Reglas: las del AGENTS.md del repo
+- Validación:
+- Reporte: cada criterio con su evidencia, URL del PR y cambios no pedidos
+- Ante una contradicción: pregunta al coordinador
+- Entrega: commit, push y PR, sin fusionar
+```
+
+  - La columna Agente es el id de agente de Orca.
+  - Cada prompt de tarea es autocontenido y no manda crear worktrees.
+  - Los prompts de tarea nunca remiten a `PLAN-AGENTES.md` ni a `PENDIENTES.md`: están ignorados por Git y el ejecutor puede no tenerlos en su worktree.
+  - Con un plan, los campos de cada prompt son los del esqueleto; tienen prioridad sobre la viñeta "Prompts ejecutables" de la sección 1.
+  - El RF depende de si cambia el comportamiento especificado, no del tamaño: funcionalidad nueva, RF nuevo; cambio de algo especificado, actualizar ese RF; bug que incumple un RF, citarlo sin editarlo; cosmético, refactor, dependencias o documentación, "n/a".
+  - Los números de RF nuevos se asignan en el plan, sin repetirse entre tareas, tras leer `docs/REQUERIMIENTOS.md`.
+  - Si el `AGENTS.md` del repo fija otra política de RF, manda la del repo.
+  - Un cambio menor y aislado se entrega como prompt directo, sin `PLAN-AGENTES.md`.
+  - Una tarea que necesita el código de otra usa puerta humana, porque ese código no está en `main` hasta que se fusiona.
+  - Los estados "en curso" y "terminado" solo se ponen cuando yo lo confirme.
+  - El plan se reemplaza cuando su ejecución ha terminado.
   - Máximo 4 tareas por ola; divide una tarea que no se resuma en 3 criterios o toque más de 5 archivos, salvo que expliques por qué no.
 - **Antes de apoyarte en cualquiera de los dos,** compara su fecha o commit con el estado actual del repo. No tienes terminal: pídeme `! git log --oneline -10`.
 
