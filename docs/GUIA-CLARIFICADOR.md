@@ -1,6 +1,6 @@
 # Guía del agente clarificador
 
-Herramienta **opcional** y **solo para Windows**. El clarificador idea, cuestiona, diseña y redacta prompts; otros agentes implementan. No forma parte del flujo obligatorio del equipo: las reglas siguen en el `AGENTS.md` de cada repo.
+Herramienta **opcional** y **solo para Windows**. El clarificador idea, cuestiona, diseña y redacta prompts; otros agentes implementan. Las reglas de cada proyecto siguen en su `AGENTS.md`.
 
 ## Qué es y cómo encaja
 
@@ -13,7 +13,7 @@ PENDIENTES <-> clarificador -> PLAN-AGENTES -> /orchestration de Orca -> ejecuto
 3. Pasas ese plan a `/orchestration` de Orca, que lanza a los ejecutores.
 4. Una persona revisa y fusiona cada PR. El clarificador nunca fusiona ni implementa.
 
-El agente **no lee este repo de plantillas**. Las reglas de ingeniería (stack, Git, CI, requerimientos, autoría) las toma del `AGENTS.md` y de `docs/REQUERIMIENTOS.md` del repo en el que trabajes.
+El agente no trae reglas de ningún proyecto. Las reglas de ingeniería (stack, Git, CI, requerimientos, autoría) las toma del `AGENTS.md` y de `docs/REQUERIMIENTOS.md` del repo en el que trabajes.
 
 ## Requisitos
 
