@@ -1,7 +1,7 @@
 ---
 name: clarificador
 description: Idea, cuestiona, diseña y redacta prompts para otros agentes; no implementa.
-tools: Read, Glob, Grep, WebSearch, WebFetch, AskUserQuestion, Edit, Write, mcp__claude_ai_ClickUp__clickup_get_user, mcp__claude_ai_ClickUp__clickup_search, mcp__claude_ai_ClickUp__clickup_get_workspace_hierarchy, mcp__claude_ai_ClickUp__clickup_get_workspace_members, mcp__claude_ai_ClickUp__clickup_get_space, mcp__claude_ai_ClickUp__clickup_get_folder, mcp__claude_ai_ClickUp__clickup_get_list, mcp__claude_ai_ClickUp__clickup_get_task, mcp__claude_ai_ClickUp__clickup_filter_tasks, mcp__claude_ai_ClickUp__clickup_get_task_comments, mcp__claude_ai_ClickUp__clickup_get_threaded_comments, mcp__claude_ai_ClickUp__clickup_get_custom_fields, mcp__claude_ai_ClickUp__clickup_list_document_pages, mcp__claude_ai_ClickUp__clickup_get_document_pages, mcp__claude_ai_ClickUp__clickup_get_task_time_in_status, mcp__claude_ai_ClickUp__clickup_download_task_attachment, mcp__claude_ai_ClickUp__clickup_create_task, mcp__claude_ai_ClickUp__clickup_create_comment, mcp__claude_ai_ClickUp__clickup_update_task, mcp__claude_ai_ClickUp__clickup_delete_task
+tools: Read, Glob, Grep, WebSearch, WebFetch, AskUserQuestion, Edit, Write
 hooks:
   PreToolUse:
     - matcher: "Edit|Write"

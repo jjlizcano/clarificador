@@ -44,7 +44,7 @@ Si algo falla durante la escritura (archivo bloqueado, sin permisos), el instala
 | Opción | Efecto |
 |---|---|
 | `-Raiz <ruta>` | Carpeta que contiene tus repos |
-| `-Force` | Reinstala sobre una instalación existente |
+| `-Force` | Reinstala sobre una instalación existente, con copia de seguridad `.bak-AAAAMMDD-HHmmss` de agente y hook (cada `-Force` crea copias nuevas y no pisa las anteriores) |
 | `-SinAtajo` | No toca el perfil de PowerShell |
 | `-Perfil <ruta>` | Perfil donde poner `clar` (por defecto, `$PROFILE`) |
 
@@ -69,11 +69,11 @@ git pull --ff-only
 .\scripts\instalar-clarificador.ps1 -Raiz <carpeta de tus repos> -Force
 ```
 
-La reinstalación parte de la plantilla y reemplaza el agente y el hook. Si los habías editado a mano, esos cambios se pierden.
+La reinstalación parte de la plantilla y reemplaza el agente y el hook. Si los habías editado a mano, tu versión queda en las copias `.bak-*`, junto a ellos.
 
 ## Desinstalar (a mano)
 
-1. Borra `clarificador.md` de la carpeta `agents` y `solo-pendientes.ps1` de la carpeta `hooks`, dentro de `~\.claude` (o de `CLAUDE_CONFIG_DIR`).
+1. Borra `clarificador.md` de la carpeta `agents` y `solo-pendientes.ps1` de la carpeta `hooks`, dentro de `~\.claude` (o de `CLAUDE_CONFIG_DIR`). Borra también los `.bak-*`, si los hay.
 2. Quita de tu perfil de PowerShell el comentario y la línea `function clar { ... }`.
 3. Si quieres, quita `PENDIENTES.md` y `PLAN-AGENTES.md` del gitignore global (el de `git config --global --get core.excludesFile`, o `~\.config\git\ignore` si no está definido).
 
