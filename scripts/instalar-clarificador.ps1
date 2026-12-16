@@ -64,7 +64,7 @@ $existentes = @($agente, $hook | Where-Object { Test-Path -LiteralPath $_ })
 if ($existentes.Count -gt 0 -and -not $Force) {
     Write-Host 'Error: el clarificador ya está instalado:' -ForegroundColor Red
     $existentes | ForEach-Object { Write-Host "  $_" }
-    Write-Host 'No se ha cambiado nada. Para actualizarlo (con copia de seguridad .bak-AAAAMMDD-HHmmss): .\scripts\instalar-clarificador.ps1 -Force'
+    Write-Host 'No se ha cambiado nada. Para actualizarlo: .\scripts\instalar-clarificador.ps1 -Force'
     exit 1
 }
 
@@ -202,15 +202,6 @@ try {
     Asegurar-Carpeta (Split-Path -Parent $hook)
     if ($extraIgnore) { Asegurar-Carpeta (Split-Path -Parent $excluye) }
     if ($extraPerfil) { Asegurar-Carpeta (Split-Path -Parent $Perfil) }
-
-    foreach ($ruta in $existentes) {
-        $copia = "$ruta.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
-        $n = 1
-        while (Test-Path -LiteralPath $copia) { $copia = "$ruta.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss') + "-$n"; $n++ }
-        Registrar @{ Tipo = 'borrar'; Ruta = $copia }
-        Copy-Item -LiteralPath $ruta -Destination $copia
-        Write-Host "Copia de seguridad: $copia"
-    }
 
     # Nunca Set-Content -Encoding UTF8: en Windows PowerShell 5.1 añade BOM y el archivo ya no empieza por '---'.
     Escribir-Atomico $agente ($utf8SinBom.GetBytes($texto))
