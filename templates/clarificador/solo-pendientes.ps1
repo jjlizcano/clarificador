@@ -24,8 +24,8 @@ try {
     $nombre = [IO.Path]::GetFileName($ruta)
     $carpeta = [IO.Path]::GetDirectoryName($ruta)
 
-    if (@('PENDIENTES.md', 'PLAN-AGENTES.md') -cnotcontains $nombre) {
-        Bloquear "el archivo debe llamarse PENDIENTES.md o PLAN-AGENTES.md, no '$nombre'."
+    if (@('to-do.md', 'plan.md') -cnotcontains $nombre) {
+        Bloquear "el archivo debe llamarse to-do.md o plan.md, no '$nombre'."
     }
     # Los dos archivos viven en la raiz del repo, no en una subcarpeta.
     $repo = $carpeta
@@ -56,7 +56,7 @@ try {
     }
 
     $decision = 'allow'
-    if ($nombre -ceq 'PLAN-AGENTES.md') { $decision = 'ask' }
+    if ($nombre -ceq 'plan.md') { $decision = 'ask' }
     "{`"hookSpecificOutput`":{`"hookEventName`":`"PreToolUse`",`"permissionDecision`":`"$decision`"}}"
     exit 0
 } catch {

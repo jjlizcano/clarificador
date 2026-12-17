@@ -10,7 +10,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $versionMinima = [version]'2.1.295'
-$lineasIgnore = 'PENDIENTES.md', 'PLAN-AGENTES.md'
+$lineasIgnore = '/to-do.md', '/plan.md'
 $utf8SinBom = New-Object System.Text.UTF8Encoding $false
 
 function Fallar($mensaje) {
