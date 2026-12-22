@@ -20,9 +20,11 @@ function Fallar($mensaje) {
 
 # ---- 1. Validaciones (sin cambiar nada) ----
 $plantillas = Join-Path (Split-Path -Parent $PSScriptRoot) 'templates\clarificador'
-$plantillaAgente = Join-Path $plantillas 'clarificador.md'
+# El agente de Claude Code se compone de su cabecera y de las instrucciones comunes (sin cabecera, reutilizables en otros agentes).
+$plantillaCabecera = Join-Path $plantillas 'claude-code.md'
+$plantillaInstrucciones = Join-Path $plantillas 'instrucciones.md'
 $plantillaHook = Join-Path $plantillas 'solo-pendientes.ps1'
-foreach ($ruta in $plantillaAgente, $plantillaHook) {
+foreach ($ruta in $plantillaCabecera, $plantillaInstrucciones, $plantillaHook) {
     if (-not (Test-Path -LiteralPath $ruta -PathType Leaf)) { Fallar "falta la plantilla $ruta." }
 }
 
@@ -71,8 +73,12 @@ if ($existentes.Count -gt 0 -and -not $Force) {
 # ---- 4. Texto del agente ----
 $raizYaml = $Raiz.Replace('\', '/')
 $hookYaml = $hook.Replace('\', '/')
-$texto = [IO.File]::ReadAllText($plantillaAgente, [Text.Encoding]::UTF8)
-$texto = $texto.Replace("`r", '').Replace('{{RAIZ}}', $raizYaml).Replace('{{HOOK}}', $hookYaml)
+$cabecera = [IO.File]::ReadAllText($plantillaCabecera, [Text.Encoding]::UTF8).Replace("`r", '').TrimEnd("`n")
+$instrucciones = [IO.File]::ReadAllText($plantillaInstrucciones, [Text.Encoding]::UTF8).Replace("`r", '').TrimStart("`n")
+if (-not $cabecera.StartsWith('---') -or -not $cabecera.EndsWith("`n---")) { Fallar "la cabecera $plantillaCabecera debe empezar y terminar por '---'." }
+if ($instrucciones.StartsWith('---')) { Fallar "las instrucciones $plantillaInstrucciones no deben llevar cabecera." }
+$texto = $cabecera + "`n`n" + $instrucciones
+$texto = $texto.Replace('{{RAIZ}}', $raizYaml).Replace('{{HOOK}}', $hookYaml)
 if ($texto.Contains('{{')) { Fallar 'quedaron marcadores {{...}} sin sustituir en la plantilla.' }
 
 # Lectura de archivos del usuario: si no se puede leer (bloqueado, sin permiso), se aborta sin haber escrito nada.

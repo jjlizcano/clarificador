@@ -35,7 +35,7 @@ Desde el clon de este repo:
 Qué hace, por este orden:
 
 1. Valida sin cambiar nada: plantillas presentes, `git` y `claude` en el PATH y `claude` >= 2.1.295. Si la versión es anterior, aborta: sin `onFailure` el candado de escritura fallaría abierto.
-2. Copia el agente a `~\.claude\agents\clarificador.md` y el hook a `~\.claude\hooks\solo-pendientes.ps1` (o bajo `CLAUDE_CONFIG_DIR`, si la tienes definida), con tu raíz y la ruta del hook ya sustituidas.
+2. Une la cabecera de Claude Code (`templates/clarificador/claude-code.md`) con las instrucciones comunes (`templates/clarificador/instrucciones.md`), copia el resultado a `~\.claude\agents\clarificador.md` y el hook a `~\.claude\hooks\solo-pendientes.ps1` (o bajo `CLAUDE_CONFIG_DIR`, si la tienes definida), con tu raíz y la ruta del hook ya sustituidas.
 3. Añade `/to-do.md` y `/plan.md` al gitignore global, si faltan (la barra los ignora solo en la raíz de cada repo).
 4. Añade al perfil de PowerShell la función `clar`, si no existe.
 
