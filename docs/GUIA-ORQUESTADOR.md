@@ -6,7 +6,7 @@ El orquestador convierte un encargo aprobado, normalmente un `plan.md` del clari
 to-do.md <-> clarificador -> plan.md -> orquestador -> implementadores -> revisor -> tú fusionas
 ```
 
-Sus instrucciones están en [`templates/orquestador/instrucciones.md`](../templates/orquestador/instrucciones.md). No nombran herramientas de ningún agente: funcionan con Claude Code, Codex u otro que lea instrucciones en texto.
+Sus instrucciones están en [`templates/orquestador/instrucciones.md`](../templates/orquestador/instrucciones.md). No nombran herramientas de ningún agente: están pensadas para poder usarse con otros agentes, como Codex, pero de momento solo se han probado con Claude Code.
 
 ## Qué cambia respecto a un orquestador hecho a mano
 
@@ -23,14 +23,15 @@ Orca guarda cada bot en una carpeta propia (`~/.orca/bots/<bot>/`). De sus archi
 
    ```powershell
    $soul = "$HOME\.orca\bots\<bot>\SOUL.md"
-   Copy-Item $soul "$soul.antes"
+   $copia = "$soul.antes-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+   Copy-Item $soul $copia
    Copy-Item .\templates\orquestador\instrucciones.md $soul
    ```
 
-3. Si tenías reglas propias en el `SOUL.md` anterior, compáralas con la copia (`git diff --no-index "$soul.antes" $soul`) y vuelve a añadir las que quieras conservar.
+3. Si tenías reglas propias en el `SOUL.md` anterior, compáralas con la copia (`git diff --no-index $copia $soul`) y vuelve a añadir las que quieras conservar.
 4. Abre un chat nuevo con el bot para que empiece con las instrucciones nuevas.
 
-Para volver atrás, copia `SOUL.md.antes` sobre `SOUL.md`.
+Cada vez que repites el bloque se crea una copia nueva con fecha (`SOUL.md.antes-AAAAMMDD-HHmmss`), sin pisar las anteriores. Para volver atrás, copia la que quieras sobre `SOUL.md`.
 
 ## Cambiar su agente con `orca bot set`
 
